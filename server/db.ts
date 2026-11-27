@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { families, InsertFamily, InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -88,4 +88,41 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getFamilyByToken(inviteToken: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(families).where(eq(families.inviteToken, inviteToken)).limit(1);
+  return result[0];
+}
+
+export async function listFamilies() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(families).orderBy(desc(families.createdAt));
+}
+
+export async function createFamily(family: InsertFamily) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(families).values(family);
+  return getFamilyByToken(family.inviteToken);
+}
+
+export async function updateFamilyResponse(
+  inviteToken: string,
+  status: "confirmed" | "declined",
+  guestNames: string | null,
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(families).set({ status, guestNames, respondedAt: new Date() }).where(eq(families.inviteToken, inviteToken));
+  return getFamilyByToken(inviteToken);
+}
+
+export async function updateFamily(id: number, values: Partial<Pick<InsertFamily, "familyName" | "inviteToken">>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(families).set(values).where(eq(families.id, id));
+  const result = await db.select().from(families).where(eq(families.id, id)).limit(1);
+  return result[0];
+}

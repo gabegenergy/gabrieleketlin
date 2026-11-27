@@ -25,4 +25,16 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const families = mysqlTable("families", {
+  id: int("id").autoincrement().primaryKey(),
+  inviteToken: varchar("inviteToken", { length: 120 }).notNull().unique(),
+  familyName: varchar("familyName", { length: 180 }).notNull(),
+  status: mysqlEnum("status", ["pending", "confirmed", "declined"]).default("pending").notNull(),
+  guestNames: text("guestNames"),
+  respondedAt: timestamp("respondedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Family = typeof families.$inferSelect;
+export type InsertFamily = typeof families.$inferInsert;
