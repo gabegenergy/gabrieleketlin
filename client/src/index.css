@@ -187,3 +187,15 @@ h2 { margin-bottom: 23px; color: var(--ink); font-size: clamp(47px, 5.6vw, 76px)
 
 .form-error { margin: 11px 0 0; color: var(--destructive); font: 12px/1.45 var(--serif); text-align: center; }
 .gold-button:disabled { cursor: wait; opacity: .65; transform: none; }
+
+.chapter-placeholder { position: relative; justify-content: flex-end; overflow: hidden; color: #fff; background: #d5c9b8; }
+.chapter-placeholder::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(30,39,31,.52)); }
+.chapter-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.chapter-placeholder span { position: relative; z-index: 1; margin-bottom: 15px; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.gallery-frame { overflow: hidden; color: #fff; }
+.gallery-frame::before { z-index: 2; border-color: rgba(255,255,255,.58); pointer-events: none; }
+.gallery-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,36,26,.04), rgba(25,36,26,.58)); }
+.gallery-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.gallery-frame > span { z-index: 3; color: #fff4dd; text-shadow: 0 1px 4px rgba(0,0,0,.28); }
+.gallery-frame > div { z-index: 3; margin-top: 18px; }
+.gallery-frame small { text-shadow: 0 1px 4px rgba(0,0,0,.35); }

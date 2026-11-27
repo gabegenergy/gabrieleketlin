@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
-const coupleImage = "/manus-storage/noivos_245e86b9.png";
+const coupleImage = "https://files.manuscdn.com/user_upload_by_module/session_file/310519664057204494/zCJoSyPnpXzgkICE.png";
 const eventDate = new Date("2026-12-19T18:30:00-03:00");
 const mapsUrl =
   "https://www.google.com/maps/search/?api=1&query=Assembleia+de+Deus+Ministerio+O+Brasil+para+Cristo%2C+Avenida+Joao+Cardoso+de+Almeida%2C+117%2C+Tijuca%2C+Nova+Campina%2C+SP";
@@ -164,7 +164,7 @@ export default function Home() {
           {["Capítulo um", "Capítulo dois", "Capítulo três"].map((chapter, index) => (
             <article className="chapter-card" key={chapter}>
               <div className="chapter-number">0{index + 1}</div>
-              <div className="chapter-placeholder"><Plus size={22} /><span>fotografia ou cena 3D</span></div>
+              <div className="chapter-placeholder"><img src={coupleImage} alt={`Gabriel e Ketlin — ${chapter}`} /><span>fotografia do casal</span></div>
               <div className="chapter-copy"><span>{chapter}</span><p>Um espaço reservado para a memória que vocês escolherem guardar.</p></div>
               <ChevronRight size={18} className="chapter-arrow" />
             </article>
@@ -212,9 +212,9 @@ export default function Home() {
           <p className="muted-copy">As fotografias reais do casal entram aqui na próxima etapa — sem filtros, sem substitutos, só memórias de vocês.</p>
         </div>
         <div className="gallery-grid">
-          <div className="gallery-frame tall"><span>foto vertical</span><div><Plus size={20} /><small>em breve</small></div></div>
-          <div className="gallery-frame wide"><span>foto horizontal</span><div><Plus size={20} /><small>em breve</small></div></div>
-          <div className="gallery-frame square"><span>um momento</span><div><Plus size={20} /><small>em breve</small></div></div>
+          <div className="gallery-frame tall"><img src={coupleImage} alt="Gabriel e Ketlin — foto vertical" /><span>foto vertical</span><div><small>imagem provisória</small></div></div>
+          <div className="gallery-frame wide"><img src={coupleImage} alt="Gabriel e Ketlin — foto horizontal" /><span>foto horizontal</span><div><small>imagem provisória</small></div></div>
+          <div className="gallery-frame square"><img src={coupleImage} alt="Gabriel e Ketlin — um momento" /><span>um momento</span><div><small>imagem provisória</small></div></div>
         </div>
       </section>
 
